@@ -2,6 +2,11 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
+<script>
+  // 入口は 3D 版（3d/）。2D 版をそのまま開くときは URL に ?2d を付ける（例：index.html?2d）。セーブには触らない。
+  // 手元の確認（localhost・file）と自動テストでは移動しない
+  (function () { try { var l = location, h = l.hostname; if (/^https?:$/.test(l.protocol) && h !== 'localhost' && h !== '127.0.0.1' && !/[?&]2d(?:[=&]|$)/.test(l.search) && !/jsdom/i.test(navigator.userAgent)) l.replace('3d/' + l.hash); } catch (e) { } })();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="description" content="もちぽよFXクエスト ～波形の勇者と相場の魔王～：2DトップビューJRPGを冒険しながらFXトレードの判断を学ぶブラウザゲーム（学習用人工データ）">
 <title>もちぽよFXクエスト ～波形の勇者と相場の魔王～</title>
